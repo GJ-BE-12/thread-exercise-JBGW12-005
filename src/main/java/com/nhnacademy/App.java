@@ -44,9 +44,18 @@ public class App
         threadB.start();
         log.debug("threadB-state:{}",threadB.getState());
 
-        //TODO#1 - main Thread 에서 3초 후  threadA에 interrupt 예외를 발생 시킴 니다.
+        //TODO#1 - main Thread 에서 3초 후 threadA에 interrupt 예외를 발생 시킵니다.
+        try {
+            Thread.sleep(3000);
+        }
+        catch (InterruptedException e){
+            threadA.interrupt();
+        }
 
         //TODO#3 Main Thread가 threadA, ThreadB가 종료될 때 까지 대기 합니다. Thread.yield를 사용 합니다.
+        while (threadA.isAlive() || threadB.isAlive()){
+            Thread.yield();
+        }
 
         //threadA, threadB 상태를 출력 합니다.
         log.debug("threadA-status:{}",threadA.getState());
