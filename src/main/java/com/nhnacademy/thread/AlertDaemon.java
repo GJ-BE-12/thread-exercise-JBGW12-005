@@ -4,9 +4,12 @@ public class AlertDaemon extends Thread {
 
     public AlertDaemon() {
         //TODO#1 - setDaemon() 메서드를 이용해서 daemon thread로 설정
+        this.setDaemon(true);
+        this.setName("daemon thread");
 
         //TODO#2 - Thread 이름을 alert-daemon으로 설정
-
+        this.setDaemon(true);
+        this.setName("alert-daemon");
 
         // ShutdownHook: JVM이 종료되기 직전에 실행되는 Thread
         // 프로그램의 정상/비정상 종료 시 필요한 리소스 정리나 로그 기록 등을 처리하며,
@@ -21,6 +24,12 @@ public class AlertDaemon extends Thread {
     @Override
     public void run() {
         //TODO#4 1초에 한 번씩 Alert Daemon message를 출력 합니다.
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e){
+            Thread.currentThread().interrupt();
+        }
     }
 
 }

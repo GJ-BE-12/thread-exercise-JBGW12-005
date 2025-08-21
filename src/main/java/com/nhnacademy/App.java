@@ -12,6 +12,7 @@
 
 package com.nhnacademy;
 
+import ch.qos.logback.core.joran.action.NewRuleAction;
 import com.nhnacademy.thread.AlertDaemon;
 import com.nhnacademy.thread.Counter;
 
@@ -22,7 +23,7 @@ import com.nhnacademy.thread.Counter;
 public class App {
     public static void main(String[] args) {
         //TODO#5 - AlertDaemon Thread를 초기화하고 start() 메서드를 호출해서 실행 합니다.
-        AlertDaemon alertDaemon = null;
+        AlertDaemon alertDaemon = new AlertDaemon();
 
         Thread.currentThread().setName("my-thread");
         Counter counter = new Counter(10);
