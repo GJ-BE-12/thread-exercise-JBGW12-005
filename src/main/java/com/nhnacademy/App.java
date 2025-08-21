@@ -26,7 +26,6 @@ public class App {
         Thread thread1 = new Thread(() -> {
             synchronized (resource1) {
                 log.debug("{}: locked resource 1", Thread.currentThread().getName());
-
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
@@ -40,13 +39,11 @@ public class App {
         Thread thread2 = new Thread(() -> {
             synchronized (resource1) { // resource1을 먼저 잠금
                 log.debug("{}: locked resource 1", Thread.currentThread().getName());
-
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     log.debug(e.getMessage());
                 }
-
                 synchronized (resource2) {
                     log.debug("{}: locked resource 2", Thread.currentThread().getName());
                 }
@@ -80,5 +77,4 @@ public class App {
             log.debug(e.getMessage());
         }
     }
-
 }
