@@ -14,11 +14,9 @@ package com.nhnacademy.thread;
 
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.Objects;
-
 @Slf4j
 //TODO#1 CounterThread는 Thread를 상속 합니다.
-public class CounterThread {
+public class CounterThread extends Thread{
     private final long countMaxSize;
 
     private long count;
@@ -26,8 +24,14 @@ public class CounterThread {
     public CounterThread(String name, long countMaxSize) {
         //TODO#2 name <-- null 이거나 공백 문자열이면 IllegalArgumentException이 발생 합니다.
 
-        //TODO#3 countMaxSize <=0 이면 IllegalArgumentException이 발생 합니다.
+        if (name == null || name.isEmpty()){
+            throw new IllegalArgumentException("이름이 없습니다.");
+        }
 
+        //TODO#3 countMaxSize <=0 이면 IllegalArgumentException이 발생 합니다.
+        if (countMaxSize <=0){
+            throw new IllegalArgumentException("카운트는 0이하일 수 없습니다.");
+        }
 
         this.setName(name);
         this.countMaxSize = countMaxSize;
@@ -46,7 +50,18 @@ public class CounterThread {
          */
 
         do {
+            try {
+                Thread.sleep(1000);
+            }
 
+            catch (InterruptedException e){
+                Thread.currentThread().interrupt();
+                break;
+            }
+
+            count++;
+
+            log.debug("count : {}, thread name : {}",count,this.getName());
         }while (count<countMaxSize);
     }
 }
