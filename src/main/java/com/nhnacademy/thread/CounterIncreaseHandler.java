@@ -28,20 +28,21 @@ public class CounterIncreaseHandler implements Runnable {
         if(Objects.isNull(sharedCounter)){
             throw new IllegalArgumentException(String.format("SharedCount is null"));
         }
+
         this.sharedCounter = sharedCounter;
         this.threadHistory = Collections.synchronizedList(new ArrayList<>());
     }
 
     @Override
     public void run() {
-        //TODO#8 현제 Thread의 interrupted이 ture <--  while의 종료조건 : interrupt가 발생 했다면 종료 합니다.
+        //TODO#8 현재 Thread의 interrupted이 ture <--  while의 종료조건 : interrupt가 발생 했다면 종료 합니다.
         while(!Thread.currentThread().isInterrupted()) {
             try {
                 Thread.sleep(1000);
                 //TODO#9 sharedCounter의 count를 1증가 시키고 count값을 반환 합니다.
                 long count = sharedCounter.increaseAndGet();
 
-                // A~ E Thread가 공유자원을 사용한 횟수 를 맵에 등록 합니다.
+                // A~ E Thread가 공유자원을 사용한 횟수를 맵에 등록 합니다.
                 threadHistory.add(Thread.currentThread().getName());
                 log.debug("thread:{}, count:{}", Thread.currentThread().getName(), count);
 
@@ -53,7 +54,7 @@ public class CounterIncreaseHandler implements Runnable {
                 }
             } catch (Exception e) {
                 log.debug("{} - interrupt!",Thread.currentThread().getName());
-                //현제 Thread에 interrupt()를 호출하여 interrput()를 발생 시킵 니다. 즉 현제 Thread의 interrupted 값이 -> true로 변경 됩니다. -> 즉 while 문을 종료하게 됩니다.
+                //현제 Thread에 interrupt()를 호출하여 interrupt()를 발생 시킵 니다. 즉 현재 Thread의 interrupted 값이 -> true로 변경 됩니다. -> 즉 while 문을 종료하게 됩니다.
                 Thread.currentThread().interrupt();
             }
         }
@@ -62,5 +63,4 @@ public class CounterIncreaseHandler implements Runnable {
     public Map<String, Long> getThreadHistory() {
         return threadHistory.stream().collect(Collectors.groupingBy(s->s,Collectors.counting()));
     }
-
 }

@@ -28,7 +28,7 @@ public class SharedCounter {
         this.count = count;
     }
 
-    //TODO#1-2 mehtod 단위 lock을 걸고, count 를 반환 합니다.
+    //TODO#1-2 method 단위 lock을 걸고, count 를 반환 합니다.
     public synchronized long getCount(){
         return count;
     }

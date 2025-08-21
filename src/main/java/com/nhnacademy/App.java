@@ -22,8 +22,7 @@ import java.util.Map;
 public class App 
 {
 
-    public static void main( String[] args )
-    {
+    public static void main( String[] args ) {
 
         //TODO#1 shardCounter 객체를 0으로 초기화 합니다.
         SharedCounter sharedCounter = new SharedCounter(0l);
@@ -75,6 +74,5 @@ public class App
         });
 
         log.debug("System exit!");
-
     }
 }
